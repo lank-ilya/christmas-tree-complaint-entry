@@ -1,13 +1,8 @@
-// Christmas morning, from the corner of the room.
-import * as fs from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
-function complaint(): string {
-  const held = "your crooked star, forty ornaments and the cat";
-  return `I held ${held} all night, and the only gift under me with my name on it is a dry water bowl.`;
-}
+// The tree has had one night to think it over, and it has notes.
+const complaint =
+  "You chopped me down, strangled me in lights, and now you're mad I dropped three needles on a present the cat already claimed.";
 
-const line = complaint();
-console.assert(line.length <= 200, `line is ${line.length} characters`);
-fs.mkdirSync("/output", { recursive: true });
-fs.writeFileSync("/output/entry.txt", `${line}\n`, "utf8");
-process.stdout.write(line + "\n");
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", complaint + "\n", "utf8");
